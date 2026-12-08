@@ -71,6 +71,9 @@
     };
   </script>
   <style>
+    html {
+      scroll-padding-top: 84px;
+    }
     .material-symbols-outlined {
       display: inline-block;
       width: 1em;
@@ -87,8 +90,8 @@
 <body class="bg-light-surface text-light-on-surface font-body antialiased overflow-x-hidden selection:bg-emerald-teal-tint selection:text-on-emerald-teal-tint">
   <div class="min-h-screen flex flex-col">
 
-    <!-- 1. Sticky Top Navbar -->
-    <header class="sticky top-0 z-50 bg-light-surface border-b border-border-crisp">
+    <!-- 1. Fixed Top Navbar -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-light-surface/95 backdrop-blur-sm border-b border-border-crisp">
       <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-12 h-16 md:h-20 flex items-center justify-between gap-4">
         <a href="#inicio" aria-label="CLIENTEO inicio" class="inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-teal rounded shrink-0">
           <img src="./Logo.png" alt="CLIENTEO" class="h-8 md:h-11 w-auto object-contain">
@@ -123,7 +126,7 @@
       </nav>
     </header>
 
-    <main class="flex-1">
+    <main class="flex-1 pt-16 md:pt-20">
       <!-- 2. Asymmetric Split Hero Section -->
       <section id="inicio" class="bg-light-surface py-12 md:py-20 lg:py-24">
         <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
@@ -414,20 +417,15 @@
           </div>
 
           <!-- Beneficio exclusivo en Kits -->
-          <div class="bg-charcoal-surface border border-emerald-teal rounded-md p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-            <div class="flex items-start gap-4">
-              <span class="w-11 h-11 rounded bg-emerald-teal text-on-emerald-teal inline-flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">redeem</span>
-              </span>
-              <div class="flex flex-col gap-1">
-                <span class="font-label text-label-sm text-emerald-teal uppercase">Beneficio exclusivo en kits</span>
-                <h3 class="font-headline text-headline-sm text-on-charcoal-band">En la compra de cualquier kit, agrega hasta 2 piezas extra (placa o tarjeta) a mitad de precio.</h3>
-                <p class="font-body text-body-sm text-slate-300">Equipa cajas, mesas o vendedores adicionales aprovechando 50% de descuento en tus piezas extra con el mismo envío incluido.</p>
-              </div>
+          <div class="bg-charcoal-surface border border-emerald-teal rounded-md p-6 sm:p-7 flex items-start gap-4">
+            <span class="w-11 h-11 rounded bg-emerald-teal text-on-emerald-teal inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">redeem</span>
+            </span>
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-emerald-teal uppercase">Beneficio exclusivo en kits</span>
+              <h3 class="font-headline text-headline-sm text-on-charcoal-band">En la compra de cualquier kit, agrega hasta 2 piezas extra (placa o tarjeta) a mitad de precio.</h3>
+              <p class="font-body text-body-sm text-slate-300">Equipa cajas, mesas o vendedores adicionales aprovechando 50% de descuento en tus piezas extra con el mismo envío incluido.</p>
             </div>
-            <button type="button" data-pkg="Kit + Piezas Extra a Mitad de Precio (NFC/QR)" class="w-full lg:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-charcoal-band text-on-charcoal-band border border-border-dark hover:border-emerald-teal transition-colors duration-150 font-label text-label-md shrink-0 cursor-pointer">
-              <span>Cotizar kit con piezas extra</span>
-            </button>
           </div>
 
           <!-- Diferenciadores clave del servicio -->
@@ -593,89 +591,164 @@
         <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-12 flex flex-col gap-8 lg:gap-10">
           <div class="flex flex-col gap-3 max-w-3xl">
             <span class="font-label text-label-sm sm:text-label-md text-corporate-blue uppercase">División de Software y Sistemas Empresariales</span>
-            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">Tecnología para operar sin fricciones: Controla tu empresa desde el interior.</h2>
-            <p class="font-body text-body-md text-slate-secondary text-pretty">Además de multiplicar tus ventas hacia afuera, implementamos software administrativo y operativo para eliminar el desorden, las libretas y las fugas de dinero.</p>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">Deja de operar en Excel y libretas: controla toda tu empresa en tiempo real.</h2>
+            <p class="font-body text-body-md text-slate-secondary text-pretty">Implementamos sistemas administrativos y operativos diseñados para el marco fiscal mexicano. Captura una sola vez y conecta tus ventas, inventarios, facturación y finanzas sin recapturar información.</p>
             <div class="inline-flex items-center gap-2 self-start mt-1 px-4 py-2 rounded-sm bg-emerald-teal-tint border border-emerald-teal font-label text-label-sm sm:text-label-md text-on-emerald-teal-tint">
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified</span>
-              <span>Diagnóstico Operativo Gratuito + Cotización a Medida según el tamaño de tu negocio.</span>
+              <span>Diagnóstico Operativo Gratuito (15 min) + Propuesta a la Medida según tu giro.</span>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-            <article class="bg-light-surface border border-border-crisp rounded-md p-6 sm:p-8 flex flex-col gap-4">
-              <div class="w-11 h-11 rounded bg-corporate-blue-tint text-on-corporate-blue-tint inline-flex items-center justify-center border border-border-crisp">
-                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">point_of_sale</span>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+            <!-- POS -->
+            <article class="bg-light-surface border border-border-crisp rounded-md p-6 sm:p-8 flex flex-col justify-between gap-6 h-full hover:border-slate-300 transition-colors duration-200">
+              <div class="flex flex-col gap-4">
+                <div class="w-11 h-11 rounded bg-corporate-blue-tint text-on-corporate-blue-tint inline-flex items-center justify-center border border-border-crisp">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">point_of_sale</span>
+                </div>
+                <div class="lg:min-h-[60px]">
+                  <h3 class="font-headline text-headline-sm text-light-on-surface">Punto de Venta (POS) e Inventarios</h3>
+                  <p class="font-body text-body-sm text-corporate-blue font-medium mt-0.5">Ideal para comercios, tiendas y mostradores</p>
+                </div>
+                <ul class="flex flex-col gap-3 pt-4 border-t border-border-crisp">
+                  <li class="flex items-start gap-2 font-body text-body-sm text-slate-secondary"><span class="material-symbols-outlined text-[18px] text-emerald-teal-deep shrink-0 mt-0.5" aria-hidden="true">check_circle</span><span><b class="text-light-on-surface">Cobro ágil y cortes de caja exactos:</b> lectura de código de barras, control de turnos y menos fugas o robo hormiga.</span></li>
+                  <li class="flex items-start gap-2 font-body text-body-sm text-slate-secondary"><span class="material-symbols-outlined text-[18px] text-emerald-teal-deep shrink-0 mt-0.5" aria-hidden="true">check_circle</span><span><b class="text-light-on-surface">Inventario actualizado al instante:</b> cada venta descuenta existencias en automático con entradas, salidas y alertas de stock.</span></li>
+                  <li class="flex items-start gap-2 font-body text-body-sm text-slate-secondary"><span class="material-symbols-outlined text-[18px] text-emerald-teal-deep shrink-0 mt-0.5" aria-hidden="true">check_circle</span><span><b class="text-light-on-surface">Tickets y facturación ágil:</b> emite comprobantes rápidos en mostrador y conecta tu operación fiscal si lo requieres.</span></li>
+                  <li class="flex items-start gap-2 font-body text-body-sm text-slate-secondary"><span class="material-symbols-outlined text-[18px] text-emerald-teal-deep shrink-0 mt-0.5" aria-hidden="true">check_circle</span><span><b class="text-light-on-surface">Adaptado a tu operación:</b> lo desarrollamos adaptado a las necesidades de tu negocio.</span></li>
+                </ul>
               </div>
-              <h3 class="font-headline text-headline-sm text-light-on-surface">Sistema Punto de Venta (POS) e Inventarios</h3>
-              <p class="font-body text-body-sm text-slate-secondary leading-relaxed">Cobro ágil en mostrador, control exacto de entradas/salidas de mercancía, cortes de caja y lectura de código de barras.</p>
+              <div class="pt-4 border-t border-border-crisp">
+                <button type="button" data-pkg="Diagnóstico Gratuito de Sistemas (POS / Contabilidad / ERP)" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-surface-alt text-light-on-surface border border-border-crisp hover:border-charcoal-band transition-colors duration-150 font-label text-label-md cursor-pointer">
+                  <span>Cotizar Punto de Venta</span>
+                </button>
+              </div>
             </article>
 
-            <article class="bg-light-surface border border-border-crisp rounded-md p-6 sm:p-8 flex flex-col gap-4">
-              <div class="w-11 h-11 rounded bg-emerald-teal-tint text-on-emerald-teal-tint inline-flex items-center justify-center border border-emerald-teal">
-                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">receipt_long</span>
+            <!-- Contabilidad y Facturación -->
+            <article class="bg-light-surface border border-border-crisp rounded-md p-6 sm:p-8 flex flex-col justify-between gap-6 h-full hover:border-slate-300 transition-colors duration-200">
+              <div class="flex flex-col gap-4">
+                <div class="w-11 h-11 rounded bg-emerald-teal-tint text-on-emerald-teal-tint inline-flex items-center justify-center border border-emerald-teal">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">receipt_long</span>
+                </div>
+                <div class="lg:min-h-[60px]">
+                  <h3 class="font-headline text-headline-sm text-light-on-surface">Contabilidad, Facturación y Nómina</h3>
+                  <p class="font-body text-body-sm text-emerald-teal-deep font-medium mt-0.5">Ideal para PyMES, despachos y empresas de servicios</p>
+                </div>
+                <ul class="flex flex-col gap-3 pt-4 border-t border-border-crisp">
+                  <li class="flex items-start gap-2 font-body text-body-sm text-slate-secondary"><span class="material-symbols-outlined text-[18px] text-emerald-teal-deep shrink-0 mt-0.5" aria-hidden="true">check_circle</span><span><b class="text-light-on-surface">Facturación CFDI 4.0 y cumplimiento SAT:</b> facturas, notas de crédito y complementos de pago con validación automática.</span></li>
+                  <li class="flex items-start gap-2 font-body text-body-sm text-slate-secondary"><span class="material-symbols-outlined text-[18px] text-emerald-teal-deep shrink-0 mt-0.5" aria-hidden="true">check_circle</span><span><b class="text-light-on-surface">Contabilidad y XML en piloto automático:</b> carga masiva del SAT, pólizas automáticas, cálculo de IVA/ISR y DIOT sin recapturar.</span></li>
+                  <li class="flex items-start gap-2 font-body text-body-sm text-slate-secondary"><span class="material-symbols-outlined text-[18px] text-emerald-teal-deep shrink-0 mt-0.5" aria-hidden="true">check_circle</span><span><b class="text-light-on-surface">Bancos, cobranza y cuentas por pagar:</b> conciliación bancaria, control de gastos y saldos de clientes y proveedores.</span></li>
+                  <li class="flex items-start gap-2 font-body text-body-sm text-slate-secondary"><span class="material-symbols-outlined text-[18px] text-emerald-teal-deep shrink-0 mt-0.5" aria-hidden="true">check_circle</span><span><b class="text-light-on-surface">Nómina y timbrado integrado en la nube:</b> administra empleados, calcula nómina y emite recibos fiscales en un solo lugar.</span></li>
+                </ul>
               </div>
-              <h3 class="font-headline text-headline-sm text-light-on-surface">Sistema de Contabilidad y Facturación</h3>
-              <p class="font-body text-body-sm text-slate-secondary leading-relaxed">Emisión rápida de facturas CFDI, control de gastos, cuentas por cobrar y finanzas organizadas al día sin complicaciones.</p>
+              <div class="pt-4 border-t border-border-crisp">
+                <button type="button" data-pkg="Diagnóstico Gratuito de Sistemas (POS / Contabilidad / ERP)" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-surface-alt text-light-on-surface border border-border-crisp hover:border-charcoal-band transition-colors duration-150 font-label text-label-md cursor-pointer">
+                  <span>Cotizar Sistema Contable</span>
+                </button>
+              </div>
             </article>
 
-            <article class="bg-light-surface border border-border-crisp rounded-md p-6 sm:p-8 flex flex-col gap-4">
-              <div class="w-11 h-11 rounded bg-corporate-blue-tint text-on-corporate-blue-tint inline-flex items-center justify-center border border-border-crisp">
-                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">domain</span>
+            <!-- ERP Empresarial -->
+            <article class="bg-light-surface border-2 border-corporate-blue rounded-md p-6 sm:p-8 flex flex-col justify-between gap-6 h-full">
+              <div class="flex flex-col gap-4">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="w-11 h-11 rounded bg-corporate-blue-tint text-on-corporate-blue-tint inline-flex items-center justify-center border border-border-crisp">
+                    <span class="material-symbols-outlined text-[22px]" aria-hidden="true">domain</span>
+                  </div>
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-sm bg-corporate-blue-tint text-on-corporate-blue-tint font-label text-label-sm">Control total</span>
+                </div>
+                <div class="lg:min-h-[60px]">
+                  <h3 class="font-headline text-headline-sm text-light-on-surface">ERP Empresarial Integral</h3>
+                  <p class="font-body text-body-sm text-corporate-blue font-medium mt-0.5">Ideal para distribuidoras, manufactura y multi-sucursal</p>
+                </div>
+                <ul class="flex flex-col gap-3 pt-4 border-t border-border-crisp">
+                  <li class="flex items-start gap-2 font-body text-body-sm text-slate-secondary"><span class="material-symbols-outlined text-[18px] text-emerald-teal-deep shrink-0 mt-0.5" aria-hidden="true">check_circle</span><span><b class="text-light-on-surface">100% en la nube y multi-sucursal:</b> conecta bodegas, tiendas y traspasos con visibilidad en tiempo real desde cualquier dispositivo.</span></li>
+                  <li class="flex items-start gap-2 font-body text-body-sm text-slate-secondary"><span class="material-symbols-outlined text-[18px] text-emerald-teal-deep shrink-0 mt-0.5" aria-hidden="true">check_circle</span><span><b class="text-light-on-surface">Operación punta a punta sin doble captura:</b> cotizaciones, ventas, compras, almacén y facturación conectados automáticamente.</span></li>
+                  <li class="flex items-start gap-2 font-body text-body-sm text-slate-secondary"><span class="material-symbols-outlined text-[18px] text-emerald-teal-deep shrink-0 mt-0.5" aria-hidden="true">check_circle</span><span><b class="text-light-on-surface">Manufactura y órdenes de producción:</b> planea insumos, controla procesos de fabricación y reduce mermas o paros.</span></li>
+                  <li class="flex items-start gap-2 font-body text-body-sm text-slate-secondary"><span class="material-symbols-outlined text-[18px] text-emerald-teal-deep shrink-0 mt-0.5" aria-hidden="true">check_circle</span><span><b class="text-light-on-surface">Finanzas y reportes para dirección:</b> tesorería, contabilidad automatizada y tableros claros para decidir al instante.</span></li>
+                </ul>
               </div>
-              <h3 class="font-headline text-headline-sm text-light-on-surface">Sistema ERP Empresarial Completo</h3>
-              <p class="font-body text-body-sm text-slate-secondary leading-relaxed">Plataforma integral de alto nivel que se adapta a cualquier giro de negocio para controlar múltiples sucursales, almacenes, compras, producción y operación completa.</p>
+              <div class="pt-4 border-t border-border-crisp">
+                <button type="button" data-pkg="Diagnóstico Gratuito de Sistemas (POS / Contabilidad / ERP)" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-charcoal-band text-on-charcoal-band hover:bg-corporate-blue transition-colors duration-150 font-label text-label-md cursor-pointer">
+                  <span>Cotizar ERP Empresarial</span>
+                </button>
+              </div>
             </article>
           </div>
 
-          <div>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4">
             <button type="button" data-pkg="Diagnóstico Gratuito de Sistemas (POS / Contabilidad / ERP)" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded bg-charcoal-band text-on-charcoal-band hover:bg-corporate-blue transition-colors duration-150 font-label text-label-lg cursor-pointer">
-              <span>Agendar Diagnóstico Gratuito de Sistemas</span>
+              <span>Solicitar Diagnóstico Operativo Gratuito</span>
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
             </button>
+            <p class="font-body text-body-sm text-slate-secondary">Sin compromiso · Te recomendamos el sistema exacto para tu giro y operación.</p>
           </div>
         </div>
       </section>
 
       <!-- 7. Nosotros Section -->
       <section id="nosotros" class="bg-light-surface py-14 md:py-20 lg:py-24">
-        <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-12 flex flex-col gap-8 lg:gap-10">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-12 flex flex-col gap-10">
           <div class="flex flex-col gap-2 max-w-3xl">
             <span class="font-label text-label-sm sm:text-label-md text-emerald-teal-deep uppercase">Por qué CLIENTEO</span>
-            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">Filosofía de resultados, probada en nuestra propia casa</h2>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">Por qué los negocios eligen trabajar con nosotros</h2>
+            <p class="font-body text-body-md text-slate-secondary text-pretty">Sin promesas vacías ni contratos amarrados: compromisos claros desde el día uno para que tu inversión esté protegida.</p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <article class="bg-light-surface border border-border-crisp rounded-md p-6 sm:p-8 flex flex-col gap-3">
+            <article class="bg-light-surface border border-border-crisp rounded-md p-6 sm:p-8 flex flex-col gap-3 hover:border-slate-300 transition-colors duration-200">
               <div class="w-10 h-10 rounded bg-emerald-teal-tint text-on-emerald-teal-tint inline-flex items-center justify-center border border-emerald-teal">
-                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">trending_up</span>
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
               </div>
-              <h3 class="font-headline text-headline-sm text-light-on-surface">Modelos Basados en Resultados</h3>
-              <p class="font-body text-body-sm text-slate-secondary leading-relaxed">Enfoque directo en llamadas, mensajes y retorno de inversión.</p>
+              <h3 class="font-headline text-headline-sm text-light-on-surface">Propiedad 100% tuya desde el día uno</h3>
+              <p class="font-body text-body-sm text-slate-secondary leading-relaxed">Tu logotipo, sitio web, cuentas de anuncios y accesos quedan a tu nombre. Nunca te retenemos archivos ni dependes de nosotros para operar.</p>
             </article>
 
-            <article class="bg-light-surface border border-border-crisp rounded-md p-6 sm:p-8 flex flex-col gap-3">
+            <article class="bg-light-surface border border-border-crisp rounded-md p-6 sm:p-8 flex flex-col gap-3 hover:border-slate-300 transition-colors duration-200">
               <div class="w-10 h-10 rounded bg-corporate-blue-tint text-on-corporate-blue-tint inline-flex items-center justify-center border border-border-crisp">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-light-on-surface">Cero plazos forzosos ni letras chiquitas</h3>
+              <p class="font-body text-body-sm text-slate-secondary leading-relaxed">Precios claros desde el primer mensaje, sin rentas disfrazadas ni contratos amarrados. Sigues con nosotros por resultados, no por obligación.</p>
+            </article>
+
+            <article class="bg-light-surface border border-border-crisp rounded-md p-6 sm:p-8 flex flex-col gap-3 hover:border-slate-300 transition-colors duration-200">
+              <div class="w-10 h-10 rounded bg-emerald-teal-tint text-on-emerald-teal-tint inline-flex items-center justify-center border border-emerald-teal">
                 <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
               </div>
-              <h3 class="font-headline text-headline-sm text-light-on-surface">Ejecución Ágil en Horas, No Meses</h3>
-              <p class="font-body text-body-sm text-slate-secondary leading-relaxed">Sin burocracia de agencias lentas.</p>
-            </article>
-
-            <article class="bg-light-surface border border-border-crisp rounded-md p-6 sm:p-8 flex flex-col gap-3">
-              <div class="w-10 h-10 rounded bg-emerald-teal-tint text-on-emerald-teal-tint inline-flex items-center justify-center border border-emerald-teal">
-                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
-              </div>
-              <h3 class="font-headline text-headline-sm text-light-on-surface">Enfoque 100% Analítico</h3>
-              <p class="font-body text-body-sm text-slate-secondary leading-relaxed">Decisiones basadas en búsquedas reales y datos locales.</p>
+              <h3 class="font-headline text-headline-sm text-light-on-surface">Entregas ágiles con avances visibles</h3>
+              <p class="font-body text-body-sm text-slate-secondary leading-relaxed">Sin burocracia de agencias lentas: ves avances reales desde los primeros días y recibes todo probado y listo para generar clientes.</p>
             </article>
 
             <article class="bg-light-surface-alt border-2 border-emerald-teal rounded-md p-6 sm:p-8 flex flex-col gap-3">
               <div class="w-10 h-10 rounded bg-corporate-blue-tint text-on-corporate-blue-tint inline-flex items-center justify-center border border-border-crisp">
-                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">handshake</span>
               </div>
-              <h3 class="font-headline text-headline-sm text-light-on-surface">El Poder de la Transformación</h3>
-              <p class="font-body text-body-sm text-slate-secondary leading-relaxed">En CLIENTEO predicamos con el ejemplo: evolucionamos constantemente nuestras propias interfaces hacia arquitecturas limpias y de alta conversión, para demostrar cómo un cambio de imagen eleva radicalmente la autoridad de cualquier empresa.</p>
+              <h3 class="font-headline text-headline-sm text-light-on-surface">Trato directo y enfoque local en Nuevo León</h3>
+              <p class="font-body text-body-sm text-slate-secondary leading-relaxed">Hablas directamente con quien ejecuta tu proyecto —sin intermediarios— con entregas en el área metropolitana y estrategias pensadas para tu mercado local.</p>
             </article>
+          </div>
+
+          <!-- Cómo trabajamos en 3 pasos -->
+          <div class="bg-light-surface-alt border border-border-crisp rounded-md p-6 sm:p-8 flex flex-col gap-6">
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-corporate-blue uppercase">Proceso claro</span>
+              <h3 class="font-headline text-headline-md text-light-on-surface">Cómo trabajamos en 3 pasos</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:divide-x divide-border-crisp">
+              <div class="flex flex-col gap-2">
+                <span class="font-headline text-label-md text-emerald-teal-deep tabular-nums">01 · DIAGNÓSTICO RÁPIDO (15 MIN)</span>
+                <p class="font-body text-body-sm text-slate-secondary leading-relaxed">Nos cuentas tu giro y objetivo por WhatsApp o llamada sin compromiso para definir qué te genera retorno más rápido.</p>
+              </div>
+              <div class="flex flex-col gap-2 md:pl-6">
+                <span class="font-headline text-label-md text-emerald-teal-deep tabular-nums">02 · PRODUCCIÓN Y REVISIÓN CONTIGO</span>
+                <p class="font-body text-body-sm text-slate-secondary leading-relaxed">Diseñamos, configuramos y validamos cada detalle contigo antes de fabricar, entregar o publicar.</p>
+              </div>
+              <div class="flex flex-col gap-2 md:pl-6">
+                <span class="font-headline text-label-md text-emerald-teal-deep tabular-nums">03 · ENTREGA Y ARRANQUE</span>
+                <p class="font-body text-body-sm text-slate-secondary leading-relaxed">Recibes tus productos, accesos o campañas funcionando con acompañamiento inicial para que empieces a captar clientes.</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -716,7 +789,6 @@
                   <option>Placa Acrílico NFC/QR Individual ($449 MXN · Envío incluido)</option>
                   <option selected>Kit Negocio: 1 Placa + 2 Tarjetas NFC/QR ($749 MXN · Envío incluido)</option>
                   <option>Kit Equipo: 2 Placas + 4 Tarjetas NFC/QR ($1,349 MXN · Envío incluido)</option>
-                  <option>Kit + Piezas Extra a Mitad de Precio (NFC/QR)</option>
                   <option>Sitio Web de Alta Conversión ($2,900 MXN · Pago único)</option>
                   <option>Identidad Visual Comercial / Branding ($1,800 MXN · Pago único)</option>
                   <option>Pauta y Captación de Prospectos: Meta / Google Ads ($2,100 - $3,500 MXN / mes)</option>
