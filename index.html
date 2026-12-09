@@ -896,6 +896,26 @@
         body: params
       }).catch(function () {});
 
+      fetch('https://formsubmit.co/ajax/contacto@clienteo.online', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          _subject: 'Nuevo prospecto CLIENTEO: ' + nombre + ' — ' + servicio,
+          _replyto: correo,
+          _template: 'table',
+          _captcha: 'false',
+          Nombre: nombre,
+          'Teléfono / WhatsApp': telefono,
+          Correo: correo,
+          'Producto / Servicio': servicio,
+          Contexto: contexto,
+          'WhatsApp directo': 'https://wa.me/52' + telefono.replace(/\D/g, '')
+        })
+      }).catch(function () {});
+
       var msg = '¡Hola! Quiero activar mi negocio con CLIENTEO. Te comparto mis datos:\n\n' +
         '*Nombre:* ' + nombre + '\n' +
         '*Teléfono:* ' + telefono + '\n' +
