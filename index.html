@@ -896,17 +896,17 @@
         body: params
       }).catch(function () {});
 
-      fetch('https://formsubmit.co/ajax/contacto@clienteo.online', {
+      fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
         body: JSON.stringify({
-          _subject: 'Nuevo prospecto CLIENTEO: ' + nombre + ' — ' + servicio,
-          _replyto: correo,
-          _template: 'table',
-          _captcha: 'false',
+          access_key: '917f5ac2-43a1-4eb5-9565-2813c47d3e94',
+          subject: 'Nuevo prospecto CLIENTEO: ' + nombre + ' — ' + servicio,
+          from_name: 'CLIENTEO Web',
+          replyto: correo,
           Nombre: nombre,
           'Teléfono / WhatsApp': telefono,
           Correo: correo,
