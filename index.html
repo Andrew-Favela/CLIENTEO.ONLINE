@@ -731,8 +731,7 @@
               <p class="font-body text-body-md text-slate-secondary">Te respondemos por WhatsApp y correo con una propuesta clara.</p>
             </div>
 
-            <form id="formulario-contacto" action="https://formspree.io/f/TU_ID_DE_FORMSPREE" method="POST" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <input type="hidden" name="_subject" value="Nuevo prospecto desde la landing de CLIENTEO">
+            <form id="formulario-contacto" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
               <label class="flex flex-col gap-1.5 sm:col-span-2">
                 <span class="font-label text-label-md text-light-on-surface">Nombre Completo</span>
@@ -773,7 +772,8 @@
                   <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
                   <span>Enviar y abrir WhatsApp</span>
                 </button>
-                <p class="font-body text-label-sm text-slate-secondary text-center">Al enviar, se abre WhatsApp con tu mensaje y tus datos llegan también a nuestro correo.</p>
+                <p id="form-ok" role="status" class="hidden rounded bg-emerald-teal-tint border border-emerald-teal px-4 py-2.5 font-body text-body-sm text-on-emerald-teal-tint text-center">¡Listo! Recibimos tus datos y abrimos WhatsApp para atenderte de inmediato.</p>
+                <p class="font-body text-label-sm text-slate-secondary text-center">Al enviar, se abre WhatsApp con tu mensaje y tus datos llegan también a contacto@clienteo.online.</p>
               </div>
             </form>
           </div>
@@ -788,7 +788,11 @@
 
               <div class="flex flex-col gap-1">
                 <h3 class="font-headline text-headline-md text-light-on-surface tabular-nums">+52 (81) 2919-0628</h3>
-                <p class="font-body text-body-sm text-slate-secondary">Atención comercial inmediata para activar tu negocio sin complicaciones.</p>
+                <a href="mailto:contacto@clienteo.online" class="inline-flex items-center gap-1.5 font-label text-label-md text-corporate-blue hover:text-emerald-teal-deep transition-colors mt-0.5">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">mail</span>
+                  <span>contacto@clienteo.online</span>
+                </a>
+                <p class="font-body text-body-sm text-slate-secondary mt-1">Atención comercial inmediata para activar tu negocio sin complicaciones.</p>
               </div>
 
               <a id="wa-card" href="#" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-charcoal-band text-on-charcoal-band hover:bg-corporate-blue transition-colors duration-150 font-label text-label-lg">
@@ -837,6 +841,7 @@
     // CONFIGURACIÓN: número de WhatsApp (código de país + 10 dígitos, sin "+")
     // ============================================================
     const NUMERO_WHATSAPP = "528129190628";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxqKBvjUQnMYcmzSP4_iwNg01yNvrZYSe6bxfl4P9sMe3hbeSpDLpBxMNekHgSQgwNMnw/exec";
 
     document.getElementById('anio').textContent = new Date().getFullYear();
 
@@ -867,16 +872,41 @@
       });
     });
 
-    // Envío dual: abre WhatsApp en nueva pestaña y deja que Formspree reciba el correo
-    document.getElementById('formulario-contacto').addEventListener('submit', function () {
+    // Envío dual: guarda en Google Sheets + envía correo a contacto@clienteo.online y abre WhatsApp
+    document.getElementById('formulario-contacto').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var form = this;
       var g = function (id) { return document.getElementById(id).value.trim(); };
+      var nombre = g('nombre');
+      var telefono = g('telefono');
+      var correo = g('correo');
+      var servicio = g('servicio');
+      var contexto = g('contexto');
+
+      var params = new URLSearchParams();
+      params.append('Nombre', nombre);
+      params.append('Telefono', telefono);
+      params.append('email', correo);
+      params.append('Servicio', servicio);
+      params.append('Contexto', contexto);
+
+      fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: params
+      }).catch(function () {});
+
       var msg = '¡Hola! Quiero activar mi negocio con CLIENTEO. Te comparto mis datos:\n\n' +
-        '*Nombre:* ' + g('nombre') + '\n' +
-        '*Teléfono:* ' + g('telefono') + '\n' +
-        '*Correo:* ' + g('correo') + '\n' +
-        '*Servicio:* ' + g('servicio') + '\n' +
-        '*Contexto:* ' + g('contexto');
+        '*Nombre:* ' + nombre + '\n' +
+        '*Teléfono:* ' + telefono + '\n' +
+        '*Correo:* ' + correo + '\n' +
+        '*Servicio:* ' + servicio + '\n' +
+        '*Contexto:* ' + contexto;
       window.open('https://wa.me/' + NUMERO_WHATSAPP + '?text=' + encodeURIComponent(msg), '_blank');
+
+      var ok = document.getElementById('form-ok');
+      if (ok) ok.classList.remove('hidden');
+      form.reset();
     });
   </script>
 </body>
